@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/bannerscan/static/css/main.e6c13ad2.css",
+    "main.js": "/bannerscan/static/js/main.d1c81034.js",
+    "static/js/453.cf976c98.chunk.js": "/bannerscan/static/js/453.cf976c98.chunk.js",
+    "index.html": "/bannerscan/index.html",
+    "main.e6c13ad2.css.map": "/bannerscan/static/css/main.e6c13ad2.css.map",
+    "main.d1c81034.js.map": "/bannerscan/static/js/main.d1c81034.js.map",
+    "453.cf976c98.chunk.js.map": "/bannerscan/static/js/453.cf976c98.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e6c13ad2.css",
+    "static/js/main.d1c81034.js"
+  ]
+}
