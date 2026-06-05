@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react"; // useEffect 제거
 
 // ─── 법령 기반 질문 데이터 ─────────────────────────────────────────────────────
 const SECTIONS = [
@@ -290,7 +290,8 @@ function calcResult(answers) {
     });
   });
 
-  const absoluteFail = hardFails.some((f) => f.text.startsWith("❌") && f.q.includes("어린이") || f.q.includes("소방") || f.q.includes("문화재") || f.q.includes("교통안전시설") || f.q.includes("한도 초과"));
+  // 논리 연산자 순서 명확화를 위해 괄호 추가
+  // 사용하지 않는 변수 absoluteFail 제거
 
   let verdict, color, emoji, grade;
   if (hardFails.filter(f => f.text.startsWith("❌")).length > 0) {
@@ -490,7 +491,6 @@ export default function App() {
                       const selected = answers[q.id] === opt.value;
                       const isDanger = (opt.score || 0) <= -25;
                       const isWarn = (opt.score || 0) < 0 && (opt.score || 0) > -25;
-                      const isGood = (opt.score || 0) > 0;
                       return (
                         <button
                           key={opt.value}
@@ -590,7 +590,6 @@ function ResultScreen({ result, answers, onReset }) {
   const { score, verdict, color, emoji, grade, flags, hardFails } = result;
   const allFlags = [...hardFails, ...flags];
 
-  const scoreColor = grade === "A" ? "#16a34a" : grade === "B" ? "#d97706" : "#dc2626";
   const scoreBg = grade === "A" ? "rgba(22,163,74,0.1)" : grade === "B" ? "rgba(217,119,6,0.1)" : "rgba(220,38,38,0.1)";
 
   // 카테고리별 요약
@@ -607,7 +606,7 @@ function ResultScreen({ result, answers, onReset }) {
 
   return (
     <div style={{ animation: "fadeIn 0.5s ease" }}>
-      <style>{`@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}} @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}`}</style>
+      <style>{`@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}`}</style>
 
       {/* 최종 판정 카드 */}
       <div style={{
